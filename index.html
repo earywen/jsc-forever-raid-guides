@@ -118,7 +118,22 @@
           <span class="text-xs text-[var(--muted-foreground)] group-open:hidden">Afficher +</span>
           <span class="text-xs text-[var(--muted-foreground)] hidden group-open:inline">Masquer −</span>
         </summary>
-        <div id="raid-loot-grid" class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 pb-1">
+          <span class="text-xs text-[var(--muted-foreground)]">Filtrer les loots par classe (raid + boss) :</span>
+          <select id="raid-loot-class-select" data-loot-class-select class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+            <option value="all">Toutes les classes</option>
+            <option value="warrior">Guerrier (Plaque)</option>
+            <option value="paladin">Paladin (Plaque)</option>
+            <option value="hunter">Chasseur (Mailles)</option>
+            <option value="shaman">Chaman (Mailles)</option>
+            <option value="rogue">Voleur (Cuir)</option>
+            <option value="druid">Druide (Cuir)</option>
+            <option value="priest">Prêtre (Tissu)</option>
+            <option value="mage">Mage (Tissu)</option>
+            <option value="warlock">Démoniste (Tissu)</option>
+          </select>
+        </div>
+        <div id="raid-loot-grid" class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
       </details>
       </div>
     </header>
@@ -190,7 +205,7 @@
             <div id="wing-tabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5"></div>
             <div class="flex items-center gap-1.5 shrink-0">
               <label for="loot-class-select" class="text-xs text-[var(--muted-foreground)]">Loots classe :</label>
-              <select id="loot-class-select" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+              <select id="loot-class-select" data-loot-class-select class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] cursor-pointer">
                 <option value="all">Toutes les classes</option>
                 <option value="warrior">Guerrier (Plaque)</option>
                 <option value="paladin">Paladin (Plaque)</option>
@@ -2639,8 +2654,8 @@
       const savedCls = window.localStorage.getItem("wow_forever_loot_class_v1");
       if (savedCls && CLASS_LABELS[savedCls]) activeLootClass = savedCls;
     } catch (err) {}
-    const lootClassSelect = document.getElementById("loot-class-select");
-    if (lootClassSelect) lootClassSelect.value = activeLootClass;
+    const lootClassSelects = document.querySelectorAll("[data-loot-class-select]");
+    lootClassSelects.forEach(sel => { sel.value = activeLootClass; });
 
     function isLootEligible(it, cls) {
       if (!cls || cls === "all") return true;
@@ -2987,14 +3002,15 @@
       });
     });
 
-    if (lootClassSelect) {
-      lootClassSelect.addEventListener("change", (e) => {
+    lootClassSelects.forEach(sel => {
+      sel.addEventListener("change", (e) => {
         activeLootClass = e.target.value || "all";
+        lootClassSelects.forEach(other => { other.value = activeLootClass; });
         try { window.localStorage.setItem("wow_forever_loot_class_v1", activeLootClass); } catch (err) {}
         renderRaidChrome();
         render();
       });
-    }
+    });
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value;
