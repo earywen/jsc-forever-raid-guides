@@ -227,6 +227,12 @@
       </button>
     </div>
 
+    <!-- Floating Back to Top -->
+    <button id="floating-back-to-top" type="button" aria-label="Revenir en haut" title="Revenir en haut" class="no-print hidden fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 items-center gap-1.5 px-3 py-2 rounded-full bg-[var(--card)] border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] text-xs font-semibold shadow-lg transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+      <span class="hidden sm:inline">Haut</span>
+    </button>
+
     <!-- Boss Portrait Lightbox -->
     <div id="boss-lightbox" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(6, 9, 15, 0.78);">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 max-w-sm w-full space-y-3 shadow-2xl">
@@ -3189,6 +3195,21 @@
     });
 
     const mapFloorTabsEl = document.getElementById("map-floor-tabs");
+    const floatingTopBtn = document.getElementById("floating-back-to-top");
+    if (floatingTopBtn) {
+      const syncFloatingTop = () => {
+        if (window.scrollY > 360) {
+          floatingTopBtn.classList.remove("hidden");
+          floatingTopBtn.classList.add("inline-flex");
+        } else {
+          floatingTopBtn.classList.add("hidden");
+          floatingTopBtn.classList.remove("inline-flex");
+        }
+      };
+      window.addEventListener("scroll", syncFloatingTop, { passive: true });
+      floatingTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      syncFloatingTop();
+    }
     if (mapFloorTabsEl) {
       mapFloorTabsEl.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-map-floor]");
