@@ -2471,39 +2471,103 @@
       if (dmap && mapMode === "dnav") {
         const w = dmap.w;
         const h = dmap.h;
+        const wingColors = activeRaidKey === "hyjal"
+          ? {
+              labyrinth: "#38bdf8",
+              peaks: "#fb7185",
+              undergrove: "#c084fc",
+              antechamber: "#f472b6",
+              pinnacle: "#f59e0b"
+            }
+          : {
+              west: "#38bdf8",
+              south: "#fb7185",
+              prison: "#c084fc"
+            };
+        const getHyjalSegColor = (idx) => {
+          if (idx <= 4) return wingColors.labyrinth;
+          if (idx <= 8) return wingColors.peaks;
+          if (idx <= 12) return wingColors.undergrove;
+          if (idx <= 16) return wingColors.antechamber;
+          return wingColors.pinnacle;
+        };
+        const getBarrowSegColor = (idx) => {
+          if (idx <= 4) return wingColors.west;
+          if (idx <= 8) return wingColors.south;
+          return wingColors.prison;
+        };
+        const getPinColor = (id) => {
+          if (activeRaidKey === "hyjal") {
+            if (id === 1 || id === 5 || id === 6 || id === 7) return wingColors.labyrinth;
+            if (id === 8 || id === 9 || id === 10) return wingColors.peaks;
+            if (id === 2 || id === 3 || id === 4) return wingColors.undergrove;
+            if (id === 11 || id === 12) return wingColors.antechamber;
+            return wingColors.pinnacle;
+          }
+          if (id === 1 || id === 4 || id === 5) return wingColors.west;
+          if (id === 2 || id === 3) return wingColors.south;
+          return wingColors.prison;
+        };
+
         const insetHtml = dmap.inset
-          ? `<rect x="${dmap.inset[0] - 8}" y="${dmap.inset[1] - 8}" width="${dmap.inset[2] + 16}" height="${dmap.inset[2] + 32}" rx="12" fill="rgba(11,16,24,0.65)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 4"/>
-             <text x="${dmap.inset[0] + dmap.inset[2] / 2}" y="${dmap.inset[1] + dmap.inset[2] + 14}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">Pinnacle of the Dream</text>`
+          ? `<rect x="${dmap.inset[0] - 8}" y="${dmap.inset[1] - 8}" width="${dmap.inset[2] + 16}" height="${dmap.inset[2] + 34}" rx="12" fill="rgba(11,16,24,0.72)" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>
+             <text x="${dmap.inset[0] + dmap.inset[2] / 2}" y="${dmap.inset[1] + dmap.inset[2] + 15}" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="0.06em" fill="#fbbf24">DREAMBOUND PINNACLE</text>`
           : "";
+
+        const zoneLabelsHtml = activeRaidKey === "hyjal"
+          ? [
+              { x: 355, y: 318, t: "THE ROOTSPIRE" },
+              { x: 760, y: 424, t: "VERDANT LABYRINTH" },
+              { x: 165, y: 585, t: "SOUTHERN PEAKS" },
+              { x: 675, y: 205, t: "THE UNDERGROVE" },
+              { x: 225, y: 306, t: "EMERALD ANTECHAMBER" }
+            ].map(z => `<text x="${z.x}" y="${z.y}" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="0.08em" fill="#fbbf24" stroke="#090d14" stroke-width="3" paint-order="stroke" opacity="0.92">${z.t}</text>`).join("")
+          : "";
+
         const routesHtml = mapShowRoutes
-          ? dmap.routes.map(pts => `<polyline points="${pts}" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>`).join("")
+          ? dmap.routes.map((pts, idx) => {
+              const col = activeRaidKey === "hyjal" ? getHyjalSegColor(idx) : getBarrowSegColor(idx);
+              return `<polyline points="${pts}" fill="none" stroke="#090d14" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+                      <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>`;
+            }).join("")
           : "";
+
+        const defsHtml = `<defs>${dmap.pins.map(p => `<clipPath id="dnav-clip-${activeRaidKey}-${p.id}"><circle cx="${p.x}" cy="${p.y}" r="13.5"/></clipPath>`).join("")}</defs>`;
+
         const pinsHtml = dmap.pins.map(p => {
           const boss = bosses.find(b => b.id === p.id);
           if (!boss) return "";
           const isKilled = killed.has(p.id);
           const isLocked = boss.status === "locked";
-          const fill = isKilled ? "#22c55e" : (isLocked ? "#f59e0b" : "#ef4444");
+          const wingCol = getPinColor(p.id);
+          const ringCol = isKilled ? "#22c55e" : (isLocked ? "#f59e0b" : wingCol);
+          const portrait = BOSS_ASSETS.portraits && BOSS_ASSETS.portraits[`${activeRaidKey}_${p.id}`];
           const shortName = boss.name.replace(" (Valdrus Blackthorne)", "").replace(" the Dreadspinner", "").replace(" the Dreambound", "").replace(" the Haunted", "").replace(" the Abyssal", "");
-          let ox = 12, oy = 4, anchor = "start";
-          if (activeRaidKey === "hyjal" && p.id === 11) { ox = 10; oy = -14; }
-          if (activeRaidKey === "hyjal" && p.id === 12) { ox = -10; oy = 20; anchor = "end"; }
-          if (activeRaidKey === "hyjal" && p.id === 4) { ox = -12; anchor = "end"; }
-          const labelTxt = `${isKilled ? '✓ ' : ''}#${p.id} ${shortName}`;
-          const pillW = Math.max(66, labelTxt.length * 7.1 + 14);
+          let ox = 19, oy = 4, anchor = "start";
+          if (activeRaidKey === "hyjal" && p.id === 11) { ox = 18; oy = -15; }
+          if (activeRaidKey === "hyjal" && p.id === 12) { ox = -18; oy = 20; anchor = "end"; }
+          if (activeRaidKey === "hyjal" && p.id === 4) { ox = -19; anchor = "end"; }
+          const labelTxt = `${isKilled ? '✓ ' : ''}${shortName}`;
+          const pillW = Math.max(60, labelTxt.length * 6.8 + 12);
           const pillX = anchor === "start" ? p.x + ox - 5 : p.x + ox - pillW + 5;
-          const pillY = p.y + oy - 13;
+          const pillY = p.y + oy - 12;
           return `<g class="map-node" data-jump-id="${p.id}" data-hover-id="${p.id}">
             <title>#${p.id} ${boss.name} (${boss.comp}) — ${boss.tldr}</title>
-            <circle cx="${p.x}" cy="${p.y}" r="8.5" fill="${fill}" stroke="#ffffff" stroke-width="2.2"/>
-            <rect x="${pillX}" y="${pillY}" width="${pillW}" height="20" rx="5" fill="#0b1018" fill-opacity="0.88" stroke="${isKilled ? '#22c55e' : (isLocked ? '#f59e0b' : '#334155')}" stroke-width="1.2"/>
-            <text x="${p.x + ox}" y="${p.y + oy + 1}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="${isKilled ? '#86efac' : '#f8fafc'}">${labelTxt}</text>
+            <circle cx="${p.x}" cy="${p.y}" r="15.5" fill="#0b1018" stroke="${ringCol}" stroke-width="2.6"/>
+            ${portrait
+              ? `<image href="${portrait}" x="${p.x - 13.5}" y="${p.y - 13.5}" width="27" height="27" clip-path="url(#dnav-clip-${activeRaidKey}-${p.id})" preserveAspectRatio="xMidYMid slice"/>`
+              : `<circle cx="${p.x}" cy="${p.y}" r="13.5" fill="${ringCol}"/>`}
+            ${isKilled ? `<circle cx="${p.x}" cy="${p.y}" r="13.5" fill="rgba(22,163,74,0.35)"/>` : ''}
+            <circle cx="${p.x - 11.5}" cy="${p.y - 11.5}" r="7.5" fill="#090d14" stroke="${ringCol}" stroke-width="1.3"/>
+            <text x="${p.x - 11.5}" y="${p.y - 8}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f8fafc">${p.id}</text>
+            <rect x="${pillX}" y="${pillY}" width="${pillW}" height="18" rx="4.5" fill="#0b1018" fill-opacity="0.88" stroke="${ringCol}" stroke-opacity="0.7" stroke-width="1.1"/>
+            <text x="${p.x + ox}" y="${p.y + oy}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="${isKilled ? '#86efac' : '#f8fafc'}">${labelTxt}</text>
           </g>`;
         }).join("");
 
         const zoomStyle = mapZoom > 1 ? `style="width: ${Math.round(mapZoom * 100)}%; max-width: none;"` : `class="min-w-[660px] w-full h-auto block select-none"`;
         container.style.maxHeight = mapZoom > 1 ? "560px" : "";
-        container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" ${zoomStyle}>${`<image href="${dmap.img}" x="0" y="0" width="${w}" height="${h}"/>`}${insetHtml}${routesHtml}${pinsHtml}</svg>`;
+        container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" ${zoomStyle}>${defsHtml}${`<image href="${dmap.img}" x="0" y="0" width="${w}" height="${h}"/>`}${insetHtml}${routesHtml}${zoneLabelsHtml}${pinsHtml}</svg>`;
         return;
       }
 
