@@ -192,7 +192,10 @@
           </div>
 
           <div class="flex flex-col gap-2">
-            <div id="wing-tabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="wing-tabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5"></div>
+              <button id="toggle-all-bosses" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer shrink-0">Tout déplier +</button>
+            </div>
             <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border)]">
               <span class="text-xs text-[var(--muted-foreground)] mr-1">Loots classe :</span>
               <div data-loot-class-bar class="flex flex-wrap items-center gap-1.5"></div>
@@ -2127,7 +2130,7 @@
     let mapShowRoutes = true;
     let mapZoom = 1;
     let activeMapFloor = 0;
-    const expandedKilled = new Set();
+    const expandedBosses = new Set();
 
     const grid = document.getElementById("boss-grid");
     const emptyState = document.getElementById("empty-state");
@@ -2869,7 +2872,7 @@
       activeMapFloor = 0;
       searchQuery = "";
       document.getElementById("search-input").value = "";
-      if (getKilled().has(id)) expandedKilled.add(`${activeRaidKey}_${id}`);
+      if (true) expandedBosses.add(`${activeRaidKey}_${id}`);
       renderWingTabs();
       currentVisibleBossId = id;
       render();
@@ -2940,7 +2943,7 @@
 
       grid.innerHTML = filtered.map(b => {
         const isKilled = killed.has(b.id);
-        const isCollapsed = isKilled && !expandedKilled.has(`${activeRaidKey}_${b.id}`);
+        const isCollapsed = !expandedBosses.has(`${activeRaidKey}_${b.id}`);
         const alertStyles = {
           error: "alert-error text-[var(--foreground)]",
           warning: "alert-warning text-[var(--foreground)]",
@@ -3014,7 +3017,7 @@
 
         return `
           <article id="boss-card-${b.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl ${isCollapsed ? 'px-4 py-3' : 'p-4 space-y-3'} transition ${isKilled ? 'opacity-70' : ''}">
-            <div class="flex items-start justify-between gap-2">
+            <div class="boss-card-header flex items-start justify-between gap-2 ${isCollapsed ? 'cursor-pointer' : ''}" data-header-boss-id="${b.id}">
               <div class="flex items-start gap-3 min-w-0">
                 ${getBossPortraitSvg(activeRaidKey, b.id, b.name)}
                 <div class="space-y-1 min-w-0">
@@ -3033,7 +3036,7 @@
               <div class="no-print flex flex-wrap items-center justify-end gap-1.5 shrink-0">
                 ${isCollapsed ? '' : `<button type="button" data-copy-id="${b.id}" data-lang="fr" title="Copier macro /rw en français" class="copy-macro-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] transition cursor-pointer">/rw FR</button>
                 <button type="button" data-copy-id="${b.id}" data-lang="en" title="Copy /rw macro in English" class="copy-macro-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] text-[var(--primary)] bg-[var(--background)] hover:bg-[var(--secondary)] transition cursor-pointer">/rw EN</button>`}
-                ${isKilled ? `<button type="button" data-collapse-id="${b.id}" class="toggle-boss-collapse-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">${isCollapsed ? 'Déplier +' : 'Replier −'}</button>` : ''}
+                <button type="button" data-collapse-id="${b.id}" class="toggle-boss-collapse-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">${isCollapsed ? 'Déplier +' : 'Replier −'}</button>
                 <label class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] ${isKilled ? 'killed-pill' : 'bg-[var(--background)] text-[var(--muted-foreground)]'}">
                   <input type="checkbox" data-kill-id="${b.id}" ${isKilled ? "checked" : ""} class="kill-checkbox accent-[var(--success)]" />
                   Tombé
@@ -3044,6 +3047,11 @@
           </article>
         `;
       }).join("");
+      const toggleAllBtn = document.getElementById("toggle-all-bosses");
+      if (toggleAllBtn) {
+        const allOpen = filtered.length > 0 && filtered.every(b => expandedBosses.has(`${activeRaidKey}_${b.id}`));
+        toggleAllBtn.textContent = allOpen ? "Tout replier −" : "Tout déplier +";
+      }
       startRaidPlanLoop();
       refreshWowheadTooltips();
     }
@@ -3100,6 +3108,20 @@
         render();
       });
     });
+
+    const toggleAllBossesBtn = document.getElementById("toggle-all-bosses");
+    if (toggleAllBossesBtn) {
+      toggleAllBossesBtn.addEventListener("click", () => {
+        const bosses = getRaid().bosses;
+        const allOpen = bosses.every(b => expandedBosses.has(`${activeRaidKey}_${b.id}`));
+        bosses.forEach(b => {
+          const k = `${activeRaidKey}_${b.id}`;
+          if (allOpen) expandedBosses.delete(k);
+          else expandedBosses.add(k);
+        });
+        render();
+      });
+    }
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value;
@@ -3169,18 +3191,31 @@
       if (collapseBtn) {
         const id = Number(collapseBtn.dataset.collapseId);
         const k = `${activeRaidKey}_${id}`;
-        if (expandedKilled.has(k)) expandedKilled.delete(k);
-        else expandedKilled.add(k);
+        if (expandedBosses.has(k)) expandedBosses.delete(k);
+        else expandedBosses.add(k);
         render();
         return;
       }
       const btn = e.target.closest(".copy-macro-btn");
-      if (!btn) return;
-      const id = Number(btn.dataset.copyId);
-      const lang = btn.dataset.lang || "fr";
-      const boss = getRaid().bosses.find(b => b.id === id);
-      if (!boss) return;
-      copyMacro(lang === "en" ? (boss.macroEn || boss.macro) : boss.macro, lang.toUpperCase());
+      if (btn) {
+        const id = Number(btn.dataset.copyId);
+        const lang = btn.dataset.lang || "fr";
+        const boss = getRaid().bosses.find(b => b.id === id);
+        if (!boss) return;
+        copyMacro(lang === "en" ? (boss.macroEn || boss.macro) : boss.macro, lang.toUpperCase());
+        return;
+      }
+      if (!e.target.closest("label") && !e.target.closest("input") && !e.target.closest("button")) {
+        const hdr = e.target.closest(".boss-card-header");
+        if (hdr) {
+          const id = Number(hdr.dataset.headerBossId);
+          const k = `${activeRaidKey}_${id}`;
+          if (!expandedBosses.has(k)) {
+            expandedBosses.add(k);
+            render();
+          }
+        }
+      }
     });
 
     grid.addEventListener("change", (e) => {
@@ -3191,10 +3226,9 @@
       const k = `${activeRaidKey}_${id}`;
       if (killed.has(id)) {
         killed.delete(id);
-        expandedKilled.delete(k);
       } else {
         killed.add(id);
-        expandedKilled.delete(k);
+        expandedBosses.delete(k);
       }
       saveKills();
       render();
