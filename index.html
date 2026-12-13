@@ -314,7 +314,7 @@
           {
             id: 1,
             name: "Bandalar",
-            subtitle: "Gardien du Sommet — Boss d'ouverture obligatoire",
+            subtitle: "Gardien du Sommet — Boss d'ouverture obligatoire (~1,52M PV • ~2m30–3m00)",
             wing: "entry",
             wingLabel: "Entrée • The Rootspire",
             comp: "2T • 4H",
@@ -324,13 +324,13 @@
             alert: { level: "warning", text: "Le MT est root par Entangling Roots : bien tourner le boss dos au raid avant le cast." },
             roles: {
               tank: [
-                "MT : Dos au raid en permanence pour Wild Slash (cône frontal 15m, gros dégâts Nature).",
+                "MT : Dos au raid en permanence pour Wild Slash (cône frontal 15m, ~5 311 dégâts Nature toutes les ~20s).",
                 "Se placer avant Entangling Roots car le root empêche de repositionner le boss.",
-                "OT : Récupérer immédiatement les 7 Tréants invoqués pendant Force Nature."
+                "OT : Récupérer immédiatement les Tréants (~29k PV) invoqués pendant Force of Nature."
               ],
               heal: [
-                "Rester packés avec les mêlées (les heals prennent l'aggro initiale des 7 Tréants).",
-                "Dispel magie rapide sur les 5 joueurs touchés par Entangling Roots (Heaven's Wrath suit juste après)."
+                "Rester packés avec les mêlées (les heals prennent l'aggro initiale des Tréants). Thorns Aura (146 Nature/coup = 44% des dégâts du raid) punit les mêlées.",
+                "Dispel magie rapide sur les 5 joueurs touchés par Entangling Roots ; gros soin sur Heaven's Wrath (~2 980 Nature à 10m)."
               ],
               dps: [
                 "Ne jamais passer devant le boss (Wild Slash 15m).",
@@ -345,7 +345,7 @@
           {
             id: 2,
             name: "Old Gloomlurker",
-            subtitle: "Aile Nord — The Undergrove (Log WCL • ~3m35)",
+            subtitle: "Aile Nord — The Undergrove (Log WCL • ~1,4M PV • ~3m35)",
             wing: "undergrove",
             wingLabel: "Nord • Undergrove",
             comp: "2T • 4H",
@@ -432,7 +432,7 @@
           {
             id: 5,
             name: "Ancient of Decay",
-            subtitle: "Aile Est — Verdant Labyrinth (Log WCL • ~3m20)",
+            subtitle: "Aile Est — Verdant Labyrinth (Log WCL • ~1,6M PV • ~3m20)",
             wing: "labyrinth",
             wingLabel: "Est • Verdant Labyrinth",
             comp: "2T • 4H",
@@ -562,8 +562,8 @@
                 "P2 : taunt-swap sur Faerie Fire, tourner le boss loin du raid sur Cyclone et le bouger après pour éviter le retour du cyclone."
               ],
               heal: [
-                "P1 : remonter Ala'ro doucement sans jamais le passer à 100% avant la mort des 2 Huntresses.",
-                "P2 : décours vite Prismatic Affliction (4 cibles), priority heal sur Moonfire et profiter des 10s de stun Crystalize."
+                "P1 : remonter Ala'ro doucement sans jamais le passer à 100% avant la mort des 2 Huntresses (~314k PV chacune).",
+                "P2 : décours vite Prismatic Affliction (4 cibles), priority heal sur Moonfire (~50% des dégâts du raid) et profiter des 10s de stun Crystalize."
               ],
               dps: [
                 "P1 : éviter Lucent Beam, tuer les Druids of the Talon qui frappent Ala'ro, switch immédiatement sur une Huntress à 50% (Lunar Rage).",
@@ -577,7 +577,7 @@
           {
             id: 10,
             name: "Tracker Stillwind",
-            subtitle: "Aile Sud — Southern Peaks (Log WCL • ~4m00)",
+            subtitle: "Aile Sud — Southern Peaks (Log WCL • ~2,3M PV • ~3m40–4m00)",
             wing: "peaks",
             wingLabel: "Sud • Southern Peaks",
             comp: "2T • 5H",
@@ -606,7 +606,7 @@
           {
             id: 11,
             name: "Council of Thorns",
-            subtitle: "Cœur du Raid — The Rootspire (10 kills WCL • Moy. 3.4T / 5H • ~4m05–5m15)",
+            subtitle: "Cœur du Raid — The Rootspire (2,5M PV partagés • 10 kills WCL • ~4m05–5m15)",
             wing: "core",
             wingLabel: "Final • The Rootspire",
             comp: "3–4T • 5H",
@@ -617,7 +617,7 @@
             roles: {
               tank: [
                 "3–4 Tanks (ou 1 Démoniste tank sur Lady Starsong hors aura) : Baelin derrière un pilier (en LoS des heals) avec CDs en Ours ; Paladin tank idéal sur Sendariel (Consécration sans cap cible sur les 6 Tréants).",
-                "Guerrier Prot sur Mave pour kick Tranquility. Bouger hors des Hurricanes (30s) même avec Baelin."
+                "Guerrier Prot sur Mave pour kick Tranquility. Sur Sendariel en forme d'ours, anticiper Maul (+10 153 dégâts au tank). Bouger hors des Hurricanes (30s) même avec Baelin."
               ],
               heal: [
                 "5 Heals répartis sur les tanks : dispel Moonfire instantané sur le tank de Starsong (sortir de la flaque Arcane Weakness) et Cleanse Poison sur Mass Insect Swarm (10 joueurs).",
@@ -635,13 +635,13 @@
           {
             id: 12,
             name: "Nythus the Dreambound",
-            subtitle: "Cœur du Raid — The Rootspire (9 kills WCL • 2T / 5H • ~4m35–5m15)",
+            subtitle: "Cœur du Raid — The Rootspire (3,3M PV • Fin à 10% • ~4m35–5m15)",
             wing: "core",
             wingLabel: "Final • The Rootspire",
             comp: "2T • 5H",
             compAlert: true,
             status: "verified",
-            tldr: "Swap tanks à 2 stacks de Breath of Decay (+60% Nature subis), tuer ou CC les Crushing Brambles (cast 20s mortel sur 6 joueurs) et tout lâcher pendant Unstable Dream / Dreamless Waking (10s x2 dégâts).",
+            tldr: "Swap tanks à 2 stacks de Breath of Decay (+60% Nature subis), tuer ou CC les Crushing Brambles (cast 20s mortel sur 6 joueurs) et tout lâcher pendant Unstable Dream / Dreamless Waking (10s x2 dégâts). Fin du combat à 10% PV.",
             alert: { level: "error", text: "Aura Rootbound Agony permanente sur tout le raid + Crushing Brambles sur 6 joueurs (tuer les ronces ou les CC pour couper le cast de 20s). À 100% mana : Unstable Dream (+1000% regen mana et +15% hâte 30s) suivi de 10s à +100% dégâts subis." },
             roles: {
               tank: [
@@ -664,7 +664,7 @@
           {
             id: 13,
             name: "The Wild King (Valdrus Blackthorne)",
-            subtitle: "Boss Final — The Rootspire (6 kills WCL • 2T / 5–6H • ~6m40–8m50)",
+            subtitle: "Boss Final — The Rootspire (4,0M PV • 6 kills WCL • ~6m40–8m50)",
             wing: "core",
             wingLabel: "Final • The Rootspire",
             comp: "2T • 5–6H",
@@ -679,10 +679,10 @@
               ],
               heal: [
                 "5–6 Heals : Dispel Poison sur Malignancy (5 joueurs en Araignée et <45%), Totem de Séisme à ~15s du Corbeau + Dispel Magie sur Dreadful Screech (Fear 10s).",
-                "Grosse pression continue dès 85% (Dreamfall) et en P2 (<45%) sur les tanks sous Dire Laceration."
+                "Grosse pression continue dès 85% (Dreamfall = 65–69% des dégâts du raid) et en P2 (<45%) sur les tanks sous Dire Laceration."
               ],
               dps: [
-                "Araignée : AoE/cleave les 5 cocons Silken Tomb (garder les Charges de sapeur gobelin pour après 65% quand les Esprits popent). Lézard : bouger après Savage Slam.",
+                "Araignée : AoE/cleave les 5 cocons Silken Tomb (~15,4k PV chacun ; garder les Charges de sapeur gobelin pour après 65% quand les Esprits popent). Lézard : bouger après Savage Slam.",
                 "Dès 65% : si un Wild Spirit vous fixate (faisceau bleu), ne soyez jamais gourmand — passez-le près du boss pour le cleave/DoT tout en restant à >10m, et sortez immédiatement des flaques Assimilation (<45%)."
               ]
             },
@@ -1339,7 +1339,7 @@
             compAlert: false,
             status: "verified",
             tldr: "1 tank suffit : espacement 5m+ contre Chain Lightning, focus mono-cible sur les totems (Feu > Vent > Eau > Terre), stop DPS boss vers 32% si 2 totems sont up, puis tuer les 4 totems à 30%.",
-            alert: { level: "error", text: "Les totems ne prennent que du mono-cible (pas de cleave). Si 2 totems popent juste avant 30%, stoppez le boss vers 32–33% et tuez-les d'abord pour éviter d'avoir 6 totems actifs à 30%." },
+            alert: { level: "error", text: "Les totems ne prennent que du mono-cible (pas de cleave). Si 2 totems popent juste avant 30%, stoppez le boss vers 32–33% et tuez-les d'abord : à 30% (Totemic Resurgence), les 4 totems popent ET ceux encore debout sont soignés à 100%." },
             roles: {
               tank: [
                 "1 tank suffit : récupérer les adds de l'Earth Totem (ils dépopent dès que le Totem de Terre meurt).",
@@ -1426,7 +1426,7 @@
             compAlert: false,
             status: "verified",
             tldr: "Course DPS 4 min (1 tank / 2 heals / 7 DPS) : 3 cibles sous Power Overwhelming s'écartent (ça pulse sans transmettre le debuff) et gardent leurs stacks au max avant de les reset dans les oozes.",
-            alert: { level: "error", text: "C'est de la gestion de stacks pure pour passer l'enrage de 4 min : ne reset pas vos stacks trop tôt (ils donnent hâte + ressources infinies), tuez les oozes (Corrupted Tears) et nettoyez uniquement quand les dégâts deviennent trop lourds." },
+            alert: { level: "error", text: "Gestion de stacks pure pour passer l'enrage de 4 min : ne reset pas vos stacks trop tôt (ils donnent hâte + ressources infinies), tuez les oozes (Corrupted Tears) et nettoyez uniquement quand les dégâts deviennent trop lourds (Fel Drenched bloque Power Overwhelming jusqu'au dispel/fin)." },
             roles: {
               tank: [
                 "1 seul tank suffit : encaisser Hydraulic Press et garder le boss stable au centre.",
