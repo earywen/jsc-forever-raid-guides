@@ -3018,7 +3018,7 @@
 
         return `
           <article id="boss-card-${b.id}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl ${isCollapsed ? 'px-4 py-3' : 'p-4 space-y-3'} transition ${isKilled ? 'opacity-70' : ''}">
-            <div class="boss-card-header flex items-start justify-between gap-2 ${isCollapsed ? 'cursor-pointer' : ''}" data-header-boss-id="${b.id}">
+            <div class="boss-card-header flex items-start justify-between gap-2 cursor-pointer" data-header-boss-id="${b.id}">
               <div class="flex items-start gap-3 min-w-0">
                 ${getBossPortraitSvg(activeRaidKey, b.id, b.name)}
                 <div class="space-y-1 min-w-0">
@@ -3211,10 +3211,9 @@
         if (hdr) {
           const id = Number(hdr.dataset.headerBossId);
           const k = `${activeRaidKey}_${id}`;
-          if (!expandedBosses.has(k)) {
-            expandedBosses.add(k);
-            render();
-          }
+          if (expandedBosses.has(k)) expandedBosses.delete(k);
+          else expandedBosses.add(k);
+          render();
         }
       }
     });
